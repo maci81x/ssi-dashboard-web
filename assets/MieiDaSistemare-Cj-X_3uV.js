@@ -1,0 +1,1 @@
+import{j as e,aZ as a,gi as i}from"./index-CZH3hEXj.js";function r(){return e.jsxs(e.Fragment,{children:[e.jsx(a,{titolo:"Da sistemare",sotto:"Offerte da chiudere o rinnovare e anagrafiche da correggere in Securmars, sui tuoi clienti"}),e.jsx(i,{titolo:"I tuoi casi"})]})}export{r as default};
