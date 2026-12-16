@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SSI Start – risultati agenti</title>
+<meta name="theme-color" content="#0b5d63">
+<meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SSI Start">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@400;600;700&family=Raleway:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: indice moduli a sinistra (a scomparsa su telefono), colonna di lettura a destra. Colori del marchio SSI: petrolio + giallo. */
+:root{
+  --bg:#f6f8f8; --paper:#ffffff; --ink:#15302f; --ink-2:#4a6563; --line:#d8e3e2;
+  --teal:#0f8c91; --teal-deep:#0b5d63; --teal-soft:#e3f2f2; --sun:#f3c316; --sun-soft:#fdf4cf;
+  --ok:#1f8a4c; --ok-soft:#e1f4e8; --warn:#b4540c; --warn-soft:#fbeadb; --bad:#b3261e; --bad-soft:#fbe4e2;
+  --f-display:"Josefin Sans","Avenir Next","Trebuchet MS",sans-serif;
+  --f-body:"Raleway","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1a1b; --paper:#142425; --ink:#e4efee; --ink-2:#9fb7b5; --line:#27403f;
+  --teal:#4cc3c6; --teal-deep:#7fd6d8; --teal-soft:#16393b; --sun:#f3c93a; --sun-soft:#3a3214;
+  --ok:#5cc98a; --ok-soft:#173526; --warn:#f0a35e; --warn-soft:#3b2716; --bad:#f08a82; --bad-soft:#3e1d1b; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1a1b; --paper:#142425; --ink:#e4efee; --ink-2:#9fb7b5; --line:#27403f;
+  --teal:#4cc3c6; --teal-deep:#7fd6d8; --teal-soft:#16393b; --sun:#f3c93a; --sun-soft:#3a3214;
+  --ok:#5cc98a; --ok-soft:#173526; --warn:#f0a35e; --warn-soft:#3b2716; --bad:#f08a82; --bad-soft:#3e1d1b; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--teal-deep)}
+a{color:var(--teal-deep)} a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--teal-deep);color:#fff;
+  padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:1.15rem;letter-spacing:.02em}
+.brand .mark{width:30px;height:30px;border-radius:7px;background:var(--sun);color:#0b5d63;display:grid;place-items:center;font-size:1.1rem}
+.prog{flex:1;min-width:160px;display:flex;align-items:center;gap:10px;font-size:.85rem}
+.bar{flex:1;height:8px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .4s}
+.menu-btn{display:none;background:transparent;border:1px solid rgba(255,255,255,.5);color:#fff;border-radius:8px;padding:6px 10px;font:600 .85rem var(--f-body);cursor:pointer}
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);max-width:1240px;margin:0 auto;gap:0}
+nav.idx{position:sticky;top:calc(env(safe-area-inset-top,0px) + 52px);align-self:start;max-height:calc(100vh - 60px);overflow:auto;padding:22px 16px 30px max(16px,env(safe-area-inset-left,0px));border-right:1px solid var(--line)}
+nav.idx h4{font:600 .72rem var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:14px 6px 6px}
+.mod-link{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:transparent;border:0;border-radius:10px;padding:8px 8px;color:var(--ink);cursor:pointer;font:500 .92rem/1.3 var(--f-body)}
+.mod-link:hover:not([disabled]){background:var(--teal-soft)}
+.mod-link[aria-current="true"]{background:var(--teal-soft);font-weight:700}
+.mod-link[disabled]{color:var(--ink-2);cursor:not-allowed;opacity:.7}
+.mod-link .num{font:700 .9rem var(--f-display);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);color:var(--ink-2)}
+.mod-link.done .num{background:var(--ok);border-color:var(--ok);color:#fff}
+.mod-link.open .num{border-color:var(--teal);color:var(--teal-deep)}
+.mod-link .st{font-size:.75rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+main{padding-block:28px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+.col{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.eyebrow{font:600 .75rem var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.hero{display:flex;flex-direction:column;gap:12px;padding-bottom:18px;border-bottom:3px solid var(--sun)}
+.hero h1{font-size:clamp(1.9rem,4.2vw,2.7rem);font-weight:700;color:var(--teal-deep)}
+.hero p.sub{font-size:1.1rem;color:var(--ink-2);margin:0;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 .78rem var(--f-body);padding:4px 10px;border-radius:99px;background:var(--teal-soft);color:var(--teal-deep)}
+.chip.r-basso{background:var(--ok-soft);color:var(--ok)} .chip.r-medio{background:var(--sun-soft);color:var(--warn)} .chip.r-alto{background:var(--bad-soft);color:var(--bad)}
+section.blk{display:flex;flex-direction:column;gap:10px}
+section.blk h2{font-size:1.45rem;color:var(--ink)}
+section.blk h3{font-size:1.1rem;margin-top:6px}
+.prose p{margin:0 0 .7em;max-width:68ch} .prose ul,.prose ol{margin:0 0 .7em;padding-left:1.3em;max-width:68ch} .prose li{margin:.2em 0}
+.prose strong{color:var(--teal-deep)}
+.obj{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.obj ul{margin:6px 0 0;padding-left:1.2em}
+.box{border-radius:12px;padding:14px 16px 6px;border:1px solid var(--line);background:var(--paper)}
+.box .bh{font:700 .78rem var(--f-body);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.box.norma{border-left:5px solid var(--teal)} .box.norma .bh{color:var(--teal-deep)}
+.box.attenzione{background:var(--warn-soft);border-color:transparent} .box.attenzione .bh{color:var(--warn)}
+.box.vendita{background:var(--sun-soft);border-color:transparent} .box.vendita .bh{color:var(--ink)}
+.box.caso{background:var(--teal-soft);border-color:transparent} .box.caso .bh{color:var(--teal-deep)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 .74rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);background:var(--teal-soft)}
+tr:last-child td{border-bottom:0}
+td.cod{font-family:var(--f-mono);font-size:.82rem;white-space:nowrap;color:var(--teal-deep)}
+td.pr{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.note-pr{font-size:.8rem;color:var(--ink-2)}
+ol.ask{counter-reset:q;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+ol.ask li{counter-increment:q;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+ol.ask li::before{content:counter(q);font:700 .9rem var(--f-display);color:var(--teal-deep);background:var(--teal-soft);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.vid{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--paper);text-decoration:none;color:var(--ink)}
+.vid:hover{border-color:var(--teal)}
+.vid b{font-size:.95rem;line-height:1.3} .vid span{font-size:.8rem;color:var(--ink-2)}
+.vid .play{font:700 .72rem var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+.fonti{font-size:.85rem;color:var(--ink-2)} .fonti a{word-break:break-word}
+/* test */
+.quiz{background:var(--paper);border:2px solid var(--teal);border-radius:16px;padding:20px 18px;display:flex;flex-direction:column;gap:16px}
+.quiz h2{color:var(--teal-deep)}
+.q{display:flex;flex-direction:column;gap:8px;padding-bottom:14px;border-bottom:1px dashed var(--line)}
+.q:last-of-type{border-bottom:0}
+.q p.qt{margin:0;font-weight:600}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:10px;cursor:pointer;background:var(--bg)}
+.opt input{margin-top:4px;accent-color:var(--teal)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)} .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.expl{font-size:.88rem;color:var(--ink-2);padding-left:4px}
+.btn{font:700 .95rem var(--f-body);border-radius:10px;padding:11px 18px;border:0;cursor:pointer;background:var(--teal-deep);color:#fff}
+.btn.sec{background:transparent;color:var(--teal-deep);border:2px solid var(--teal)}
+.btn.sun{background:var(--sun);color:#0b3a3e}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.result{border-radius:12px;padding:14px 16px;font-weight:600}
+.result.pass{background:var(--ok-soft);color:var(--ok)} .result.fail{background:var(--bad-soft);color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.small{font-size:.84rem;color:var(--ink-2)}
+.namebox{display:flex;gap:8px;flex-wrap:wrap;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.namebox input{flex:1;min-width:180px;font:500 1rem var(--f-body);padding:9px 11px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.card b{font-family:var(--f-display);font-size:1.6rem;color:var(--teal-deep);font-variant-numeric:tabular-nums}
+.card span{font-size:.85rem;color:var(--ink-2)}
+.bars{display:flex;flex-direction:column;gap:7px}
+.hb{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:.88rem}
+.hb .t{height:14px;background:var(--teal-soft);border-radius:4px;overflow:hidden}
+.hb .t i{display:block;height:100%;background:var(--teal)}
+.hb .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.adm{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pdf{display:inline-flex;gap:8px;align-items:center;font-weight:700;text-decoration:none;border:2px solid var(--teal);padding:8px 14px;border-radius:10px}
+.navnext{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:10px;border-top:1px solid var(--line)}
+.lockmsg{padding:30px;text-align:center;border:2px dashed var(--line);border-radius:16px;color:var(--ink-2)}
+@media (max-width:900px){
+  .wrap{grid-template-columns:minmax(0,1fr)}
+  nav.idx{position:fixed;inset:calc(env(safe-area-inset-top,0px) + 52px) 0 0 0;max-height:none;background:var(--bg);z-index:4;border:0;padding-right:max(16px,env(safe-area-inset-right,0px));display:none}
+  nav.idx.show{display:block}
+  .menu-btn{display:inline-block}
+  .hb{grid-template-columns:minmax(0,1fr) 54px} .hb .t{grid-column:1/-1;order:3}
+}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+<style>
+main.adm-wrap{max-width:1180px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right,0px)) 60px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:20px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px}
+.login{max-width:420px;margin:40px auto;display:flex;flex-direction:column;gap:12px}
+.login input,.panel input{font:600 1.05rem var(--f-body);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.err{color:var(--bad);font-weight:600}
+table.m td,table.m th{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.m td:first-child,table.m th:first-child{text-align:left;white-space:normal}
+.ok{color:var(--ok);font-weight:700}.ko{color:var(--bad);font-weight:700}
+.agbtn{background:none;border:0;color:var(--teal-deep);font:700 1rem var(--f-body);cursor:pointer;padding:0;text-align:left;text-decoration:underline}
+.code{font-family:var(--f-mono);font-weight:600;background:var(--sun-soft);padding:2px 8px;border-radius:6px}
+.att{border-top:1px solid var(--line);padding:10px 0}
+.att ul{margin:6px 0 0;padding-left:20px}.att li{margin:4px 0}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:99px}
+.tag.ok{background:var(--ok-soft)}.tag.ko{background:var(--bad-soft)}
+
+:root{--brand:#0b5d63}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141f21;--paper:#1b2a2c;--line:#2c3f41;--teal:#5fa5a7;--teal-deep:#a3cfd0;--teal-soft:#1f3537;--sun:#d9b44a;--sun-soft:#352f1a;--brand:#0f4a4f}}
+:root[data-theme="dark"]{--bg:#141f21;--paper:#1b2a2c;--line:#2c3f41;--teal:#5fa5a7;--teal-deep:#a3cfd0;--teal-soft:#1f3537;--sun:#d9b44a;--sun-soft:#352f1a;--brand:#0f4a4f}
+.top,body::before{background:var(--brand)!important;color:#fff}
+.btn{background:var(--brand)}
+body.out .wrap{grid-template-columns:minmax(0,1fr)}
+body.out nav.idx,body.out .prog,body.out .menu-btn{display:none!important}
+body.out main{display:flex;justify-content:center}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">S</span>SSI Start · risultati</div><span style="flex:1"></span><button class="menu-btn" style="display:inline-block" id="out" hidden>Esci</button></header>
+<main class="adm-wrap" id="main"></main>
+<script src="content.js"></script>
+<script src="sim.js"></script>
+<script>
+
+const SB_URL = "https://ydoglnodmcuifefnsakt.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlkb2dsbm9kbWN1aWZlZm5zYWt0Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODg0OTI1MzcsImV4cCI6MjEwNDA2ODUzN30.rb7EQ0toTCnuvuSIsAskR3UgmTqLLCCaYDHBAecZSLU";
+async function rpc(fn, args){
+  const r = await fetch(SB_URL + "/rest/v1/rpc/" + fn, {method:"POST", headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json"}, body: JSON.stringify(args)});
+  const t = await r.text(); let j = null; try{ j = t ? JSON.parse(t) : null; }catch(e){}
+  if(!r.ok){ const err = new Error((j && j.message) || ("HTTP " + r.status)); err.status = r.status; throw err; }
+  return j;
+}
+
+const MODS = window.CORSO.moduli, PASS = window.CORSO.soglia;
+const M = Object.fromEntries(MODS.map(m => [m.id, m]));
+let PIN = null, DATA = null;
+try{ PIN = sessionStorage.getItem("ssi-start-pin"); }catch(e){}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function dt(s){ return s ? new Date(s).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",year:"numeric",hour:"2-digit",minute:"2-digit"}) : ""; }
+function lab(m){ return m.n === 0 ? "Intro" : "M" + m.n; }
+function main(h){ document.getElementById("main").innerHTML = h; }
+function login(msg){
+  document.getElementById("out").hidden = true;
+  main(`<form class="panel login" id="lf"><h1>Risultati agenti</h1><p class="small">Pagina per la direzione e il capo area. Inserisci il PIN.</p><input id="pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" required><button class="btn" type="submit">Entra</button><p class="err" aria-live="polite" id="lerr">${msg||""}</p></form>`);
+  document.getElementById("lf").addEventListener("submit", ev => { ev.preventDefault(); PIN = document.getElementById("pin").value.trim(); carica(); });
+}
+async function carica(){
+  try{
+    const r = await rpc("start_admin", {p_pin: PIN});
+    if(!r){ PIN = null; try{ sessionStorage.removeItem("ssi-start-pin"); }catch(e){} return login("PIN errato."); }
+    try{ sessionStorage.setItem("ssi-start-pin", PIN); }catch(e){}
+    DATA = r; elenco();
+  }catch(e){ login(/troppi/.test(e.message) ? "Troppi tentativi sbagliati: riprova tra 15 minuti." : "Non riesco a collegarmi. Riprova tra poco."); }
+}
+const SIMD = window.SIM;
+function simsOf(c){ return (DATA.simulazioni || []).filter(x => x.codice === c); }
+function simCell(c){ const ss = simsOf(c); if(!ss.length) return "–"; const best = {}; ss.forEach(x => { best[x.scenario] = Math.max(best[x.scenario] || 0, x.punteggio); }); const sup = Object.values(best).filter(v => v >= SIMD.soglia).length; return `<b>${sup}/${SIMD.scenari.length}</b><div class="small">${ss.length} prove</div>`; }
+function elenco(nuovo){
+  document.getElementById("out").hidden = false;
+  const ag = DATA.agenti;
+  let h = `<div class="hero"><div class="eyebrow">Area direzione e capo area</div><h1>Risultati agenti</h1><p class="sub">Clicca il nome di un agente per vedere ogni tentativo e le domande sbagliate.</p></div>`;
+  if(nuovo) h += `<div class="box vendita prose"><div class="bh">Agente creato</div><p>Codice di <b>${esc(nuovo[0])}</b>: <span class="code">${esc(nuovo[1])}</span></p><p>Mandagli il link <b>${esc(location.href.replace(/admin\.html.*$/,""))}</b> e questo codice. Al primo accesso lo inserisce una volta sola.</p></div>`;
+  if(!ag.length) h += `<div class="panel"><p>Nessun agente ancora. Crea il primo qui sotto.</p></div>`;
+  else h += `<div class="panel"><div class="tw"><table class="m"><thead><tr><th>Agente</th><th>Superati</th>${MODS.map(m=>`<th>${lab(m)}</th>`).join("")}<th>Simulatore</th><th>Ultimo test</th></tr></thead><tbody>${ag.map((a,i)=>{
+    const mm = a.moduli || {}; const ok = MODS.filter(m => mm[m.id] && mm[m.id].ok).length;
+    return `<tr><td><button class="agbtn" data-i="${i}">${esc(a.nome)}</button><div class="small">${esc(a.codice)}${a.attivo?"":" · disattivato"}</div></td><td><b>${ok}/${MODS.length}</b></td>${MODS.map(m=>{const s=mm[m.id]; return `<td>${s&&s.tent?`<span class="${s.ok?"ok":"ko"}">${Math.round((s.best||0)*100)}%</span><div class="small">${s.tent}×</div>`:"–"}</td>`;}).join("")}<td>${simCell(a.codice)}</td><td class="small">${dt(a.aggiornato)||"mai"}</td></tr>`;}).join("")}</tbody></table></div><p class="small">Verde = superato (miglior punteggio). Rosso = non ancora superato. Il numero piccolo è quante volte ha fatto il test. Soglia ${Math.round(PASS*100)}%.</p></div>`;
+  h += `<form class="panel" id="nf" style="display:flex;flex-direction:column;gap:10px"><h2>Nuovo agente</h2><p class="small">Crea il codice personale da dare all'agente.</p><div class="row"><input id="nn" placeholder="Nome e cognome" required style="flex:1;min-width:200px"><button class="btn" type="submit">Crea codice</button></div><p class="err" id="nerr"></p></form>`;
+  main(h);
+  document.querySelectorAll(".agbtn").forEach(b => b.addEventListener("click", () => dettaglio(+b.dataset.i)));
+  document.getElementById("nf").addEventListener("submit", async ev => {
+    ev.preventDefault(); const n = document.getElementById("nn").value.trim(); if(!n) return;
+    try{ const c = await rpc("start_nuovo_agente", {p_pin: PIN, p_nome: n}); if(!c) return login("PIN non più valido.");
+      DATA = await rpc("start_admin", {p_pin: PIN}); elenco([n, c]); window.scrollTo({top:0}); }
+    catch(e){ document.getElementById("nerr").textContent = "Non sono riuscito a crearlo. Riprova."; }
+  });
+}
+function dettaglio(i){
+  const a = DATA.agenti[i]; const tt = DATA.tentativi.filter(t => t.codice === a.codice);
+  let h = `<div class="row"><button class="btn sec" id="back">← Tutti gli agenti</button></div><div class="hero"><div class="eyebrow">Codice ${esc(a.codice)}</div><h1>${esc(a.nome)}</h1><p class="sub">${tt.length} test consegnati. Ultimo aggiornamento: ${dt(a.aggiornato)||"mai"}.</p></div>`;
+  MODS.forEach(m => {
+    const tm = tt.filter(t => t.modulo === m.id); const s = (a.moduli||{})[m.id];
+    h += `<section class="panel"><h3>${m.n===0?"Introduzione":"Modulo "+m.n} · ${m.titoloBreve||m.titolo} ${s&&s.ok?'<span class="tag ok">superato</span>':(tm.length?'<span class="tag ko">non ancora superato</span>':'')}</h3>`;
+    if(!tm.length) h += `<p class="small">Nessun test consegnato.</p>`;
+    tm.forEach(t => {
+      h += `<div class="att"><b class="${t.superato?"ok":"ko"}">${Math.round(t.punteggio*100)}%</b> · ${dt(t.data)} · ${t.sbagliate.length ? t.sbagliate.length + " sbagliat" + (t.sbagliate.length===1?"a":"e") : "nessun errore"}`;
+      if(t.sbagliate.length) h += `<ul>${t.sbagliate.map(w=>`<li><b>${esc(w.n?w.n+". ":"")}${esc(w.q)}</b><br>Ha risposto: <span class="ko">${esc(w.data)}</span><br>Giusta: <span class="ok">${esc(w.giusta)}</span></li>`).join("")}</ul>`;
+      h += `</div>`;
+    });
+    h += `</section>`;
+  });
+  const ss = simsOf(a.codice);
+  h += `<section class="panel"><h3>Simulatore di trattativa</h3>`;
+  if(!ss.length) h += `<p class="small">Nessuna simulazione fatta.</p>`;
+  ss.forEach(x => { const sc = SIMD.scenari.find(s => s.id === x.scenario); const deb = (x.dettaglio || []).filter(d => d.punti < 10);
+    h += `<div class="att"><b class="${x.punteggio >= SIMD.soglia ? "ok" : "ko"}">${x.punteggio}/100</b> · ${esc(sc ? sc.titolo : x.scenario)} · ${dt(x.data)}`;
+    if(deb.length) h += `<ul>${deb.map(d => `<li><b>Passo ${d.n} · ${esc(SIMD.criteri[d.c] || d.c)} (${d.punti}/10)</b><br>Cliente: ${esc(d.cliente)}<br>Ha risposto: <span class="ko">${esc(d.scelta)}</span><br>Migliore: <span class="ok">${esc(d.migliore)}</span></li>`).join("")}</ul>`;
+    h += `</div>`; });
+  h += `</section>`;
+  h += `<div class="panel"><h3>Accesso</h3><p class="small">${a.attivo?"Se disattivi il codice l'agente non può più salvare i test. I risultati restano qui.":"Codice disattivato."}</p><button class="btn sec" id="tog">${a.attivo?"Disattiva codice":"Riattiva codice"}</button></div>`;
+  main(h); window.scrollTo({top:0});
+  document.getElementById("back").addEventListener("click", () => elenco());
+  document.getElementById("tog").addEventListener("click", async () => { try{ await rpc("start_attiva_agente", {p_pin: PIN, p_codice: a.codice, p_attivo: !a.attivo}); DATA = await rpc("start_admin", {p_pin: PIN}); dettaglio(i); }catch(e){} });
+}
+document.getElementById("out").addEventListener("click", () => { try{ sessionStorage.removeItem("ssi-start-pin"); }catch(e){} PIN = null; login(); });
+if(PIN) carica(); else login();
+</script>
+</body>
+</html>
