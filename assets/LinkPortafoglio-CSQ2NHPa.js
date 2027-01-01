@@ -1,0 +1,1 @@
+import{ag as t,j as i}from"./index-CDZ82N5f.js";function r(){const{valore:o}=t("portafoglio_clienti",!1);return o!==!0?null:i.jsx("a",{className:"btn sm",href:"#/portafoglio?linguetta=agenti","data-link-portafoglio":!0,children:"Portafoglio clienti"})}export{r as L};
